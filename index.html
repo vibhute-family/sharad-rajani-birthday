@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="You're invited to celebrate the birthday of Sharad & Rajani Vibhute · Saturday, 12th December 2026, 7 PM · Royal Court">
+<meta name="description" content="You're invited to celebrate the birthday of Sharad & Rajani Vibhute · Saturday, 12th December 2026, 7 PM · Hotel Green Park, 2nd Floor">
 <meta property="og:title" content="Sharad & Rajani Vibhute · Birthday Celebration 🪔">
-<meta property="og:description" content="Saturday, 12th December 2026 · 7 PM onwards · Royal Court. Tap to open your invitation!">
+<meta property="og:description" content="Saturday, 12th December 2026 · 7 PM onwards · Hotel Green Park, 2nd Floor. Tap to open your invitation!">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#6d0f1f">
 <title>Sharad & Rajani Birthday</title>
@@ -17,8 +17,10 @@
    PICTURE: names in gold over a slowly turning mandala, hanging diyas and bells, falling marigold petals
    COLOUR/TYPE: royal maroon #6d0f1f, Paithani magenta #b0124f, marigold #f59e0b, gold #e6b53c, peacock green #0f6b5a; Great Vibes + Yatra One + Cormorant + Mukta
    LAYOUT: single centred column; maroon hero, cream silk sections, Paithani border bands between */
-:root{color-scheme:light dark;--bg:light-dark(#fff7e8,#1c0609);--card:light-dark(#fffdf6,#2c0b12);--ink:light-dark(#4a0d18,#fbe8cf);--soft:light-dark(#83503d,#d8b896);--maroon:#6d0f1f;--mag:#b0124f;--gold:#e6b53c;--mari:#f59e0b;--peacock:#0f6b5a;--line:light-dark(#ecd09a,#5c2a22);--head:light-dark(#8a1230,#f2c451)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff7e8;--card:#fffdf6;--ink:#4a0d18;--soft:#83503d;--maroon:#6d0f1f;--mag:#b0124f;--gold:#e6b53c;--mari:#f59e0b;--peacock:#0f6b5a;--line:#ecd09a;--head:#8a1230;--silk:#fdeccf}
+:root[data-theme=light]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c0609;--card:#2c0b12;--ink:#fbe8cf;--soft:#d8b896;--line:#5c2a22;--head:#f2c451;--silk:#260810}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c0609;--card:#2c0b12;--ink:#fbe8cf;--soft:#d8b896;--line:#5c2a22;--head:#f2c451;--silk:#260810}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip;text-align:center}
 h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head);text-wrap:balance}
@@ -27,10 +29,11 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
 .lead{color:var(--soft);margin:6px 0 0}
 .paithani{display:block;width:100%;height:34px}
 #petals{position:fixed;inset:0;pointer-events:none;z-index:30}
+html.locked,body.locked{overflow:hidden;height:100%;touch-action:none;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 <canvas id="petals"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -129,7 +132,7 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
 .hang{position:absolute;top:70px;width:clamp(44px,9vw,64px);transform-origin:50% 0;animation:swing 3s ease-in-out infinite alternate}
 @media(max-width:600px){.hang{width:34px;top:96px}.hang:first-of-type{left:2%}}
 @keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.mandala{position:absolute;left:50%;top:150px;width:min(560px,130vw);translate:-50% 0;opacity:.18;animation:spin 80s linear infinite}
+.mandala{position:absolute;left:50%;top:150px;width:560px;margin-left:-280px;opacity:.18;animation:spin 80s linear infinite}
 .hero>*:not(.toran):not(.hang):not(.mandala){position:relative;z-index:1}
 .hb{font:400 clamp(48px,12vw,82px)/1 "Great Vibes",cursive;color:#f2c451;margin:28px clamp(30px,8vw,0px) 0;text-shadow:0 2px 0 #3f0710}
 .mar{font:400 clamp(18px,4vw,24px) "Yatra One",serif;color:#ffd98a;margin:6px 0 0}
@@ -256,7 +259,7 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
 
 <svg class="paithani" aria-hidden="true"><rect width="100%" height="34" fill="url(#temple)"/></svg>
 <style>
-.silk{background:light-dark(#fdeccf,#260810)}
+.silk{background:var(--silk)}
 .card{background:var(--card);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;border-radius:20px;padding:clamp(26px,4vw,40px) 20px;margin-top:20px}
 .row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0;font-size:19px}
 .row svg{width:28px;height:28px;flex:none}
@@ -270,8 +273,8 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
     <div class="card">
       <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b53c" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="big">Saturday, 12th December 2026</span></div>
       <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b53c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="big">7:00 PM onwards</span></div>
-      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b53c" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="big">Royal Court</span></div>
-      <a class="btn" href="https://maps.app.goo.gl/RNQXiA8653rWzjFf8" target="_blank" rel="noopener">Get directions</a>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b53c" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="big">Hotel Green Park<br><span style="font-size:.7em;font-weight:600">2nd Floor</span></span></div>
+      <a class="btn" href="https://maps.app.goo.gl/VCDToByvaDZ86HTa8" target="_blank" rel="noopener">Get directions</a>
     </div>
   </div>
 </section>
@@ -350,6 +353,14 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
 <script>
 {
   const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+  // always start at the top; no scrolling until the doors open
+  try{history.scrollRestoration='manual'}catch(e){}
+  if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  const toTop=()=>window.scrollTo(0,0);toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);
+  const block=e=>{if(document.body.classList.contains('locked'))e.preventDefault()};
+  addEventListener('touchmove',block,{passive:false});addEventListener('wheel',block,{passive:false});
+  addEventListener('keydown',e=>{if(document.body.classList.contains('locked')&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&e.target.id!=='open')e.preventDefault()});
+
   // toran: marigold strings with mango leaves
   let t='';for(let x=20;x<800;x+=40){const n=x%80===20?5:3;t+=`<line x1="${x}" y1="14" x2="${x}" y2="${14+n*13}" stroke="#e6b53c" stroke-width="1.5"/>`;
     for(let k=0;k<n;k++)t+=`<use href="#marigold" x="${x}" y="${22+k*13}" transform="translate(${x*0.3} ${(22+k*13)*0.3}) scale(.7)"/>`;
@@ -430,7 +441,7 @@ h2{font:400 clamp(30px,6vw,40px)/1.1 "Yatra One",serif;margin:0;color:var(--head
     const out=c.createGain();out.gain.value=1;out.connect(M.master);out.connect(M.rev);let t=t0;const bt=.5;
     for(const [n,o,d] of hb){flute(hz(n,o),t,d*bt*.92,.16,out);t+=d*bt}
     setTimeout(()=>M.bg.gain.setTargetAtTime(1,M.ctx.currentTime,.8),(t-c.currentTime)*1000)}
-  $('open').addEventListener('click',()=>{const cv2=$('cover');btn.classList.add('show');musicOn();cv2.classList.add('opening','gone');setTimeout(()=>shower(200),500);setTimeout(()=>cv2.style.display='none',2300)});
+  $('open').addEventListener('click',()=>{const cv2=$('cover');toTop();document.body.classList.remove('locked');document.documentElement.classList.remove('locked');btn.classList.add('show');musicOn();cv2.classList.add('opening','gone');setTimeout(()=>shower(200),500);setTimeout(()=>cv2.style.display='none',2300)});
   const th=$('thali');th.addEventListener('click',()=>{th.classList.remove('go');void th.offsetWidth;th.classList.add('go');shower(60);$('th').textContent='Aukshan done! Blessings for a long, happy life 🙏'});
   const cake=$('cake');cake.addEventListener('click',()=>{const lit=!cake.classList.contains('out');cake.classList.toggle('out');
     if(lit){shower(120);happyBirthday();$('hint').textContent='Happy Birthday, Sharad & Rajani! 🎉'}else $('hint').textContent='Tap the cake to blow the candles 🎂'});
